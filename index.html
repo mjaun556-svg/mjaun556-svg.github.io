@@ -41,8 +41,10 @@ h1{font-size:clamp(76px,9.4vw,138px);line-height:.95}
 .btn.main{background:var(--red);border-color:var(--red);color:#0a0a0a;font-weight:700}
 figure{margin:0}
 .pic{position:relative;min-height:540px;background:linear-gradient(#0d0d0d,#1d1d1c);border:1px solid var(--line);overflow:hidden}
-.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pic img{position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pic svg{position:absolute;left:0;bottom:0;width:100%;height:36%;display:block}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#070707e6 88%)}
+.pic svg{z-index:1}
+.pic img{position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:cover;object-position:72% 0}
 .list{display:flex;flex-direction:column;gap:12px}
 .list a{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:20px 22px;background:var(--up);border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .list a:hover{border-color:var(--red)}
@@ -94,7 +96,7 @@ figure{margin:0}
 .mail a{color:var(--ink);text-decoration:none}.mail a:hover{color:var(--red)}
 footer{padding-block:28px;font-size:15px;color:#9a9a96}
 @media(max-width:1020px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hero>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.list{grid-column:1/-1;flex-direction:row}.pic{min-height:440px}.finds{grid-template-columns:minmax(0,1fr)}.finds li{max-width:640px}}
-@media(max-width:640px){body{font-size:16px}.hero>div,.two,.cards,.trio,.also li,.jobs>li{grid-template-columns:minmax(0,1fr)}.list{flex-direction:column}.pic{min-height:320px}h1{font-size:clamp(76px,27vw,120px)}.jobs>li{row-gap:16px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nums .big{font-size:34px}nav{justify-content:flex-start}nav a{padding:9px 11px;font-size:14px}}
+@media(max-width:640px){body{font-size:16px}.hero>div,.two,.cards,.trio,.also li,.jobs>li{grid-template-columns:minmax(0,1fr)}.list{flex-direction:column}.pic{min-height:400px}h1{font-size:clamp(76px,27vw,120px)}.jobs>li{row-gap:16px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nums .big{font-size:34px}nav{justify-content:flex-start}nav a{padding:9px 11px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -108,7 +110,7 @@ footer{padding-block:28px;font-size:15px;color:#9a9a96}
   <p>Crypto quant researcher and developer. Market making, relative value and L2 backtesting.</p>
   <div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact</a></div>
  </div>
- <figure class="pic"><svg id="book" role="img" aria-label="Drawing of an order book: bids on the left, asks on the right, with a gap in the middle"></svg></figure>
+ <figure class="pic"><img src="photo.jpg" width="920" height="920" alt="Portrait of Jaun Rizvi in glasses and a dark suit"><svg id="book" aria-hidden="true"></svg></figure>
  <div class="list">
   <a href="#research"><h3>Strategy research</h3><span>What held up, what I dropped and why</span></a>
   <a href="#work"><h3>Trading tools</h3><span>Live market data, orders, fills and P&amp;L</span></a>
@@ -235,7 +237,7 @@ const draw=t=>{
     for(const [v,f,q] of s){x+=d*step;y=Math.max(top,y-(base-top)/s.length*v*(1+.55*Math.sin(t*q+f)));p+=`H${x.toFixed(1)}V${y.toFixed(1)}`}
     shapes[n++].setAttribute('d',`${p}V${h}Z`);
   }
-  const y=h*(.08+.02*Math.sin(t*1.1));
+  const y=h*(.36+.03*Math.sin(t*1.1));
   shapes[n].setAttribute('d',`M${m} ${y}V${h}`);
   shapes[n+1].setAttribute('cx',m);shapes[n+1].setAttribute('cy',y);
 };
